@@ -1,17 +1,50 @@
 package ru.vsu.cs.oop26.g131.frolov_i_a.OOP_T1;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner ss = new Scanner(System.in);
+        System.out.println("Введите путь к первому файлу");
+        String firstFilePath = ss.nextLine().trim();
+        System.out.println("Введите путь ко второму файлу");
+        String secondFilePath = ss.nextLine().trim();
+        FileComp comp = new FileComp();
+        List<DType> result = comp.compareFiles(firstFilePath, secondFilePath);
+        printResult(result);
+    }
+    private static void printResult(List<DType> diffResult) {
+        int equalCount = 0;
+        int modifiedCount = 0;
+        int addedCount = 0;
+        int removedCount = 0;
+
+        for (DType line : diffResult) {
+            if (DType.EQUAL.equals(line.getType())) {
+                equalCount++;
+                System.out.println("[" + line.getLeftLineNum() + "] = " + line.getLeftText());
+            } else if (DType.MODIFIED.equals(line.getType())) {
+                modifiedCount++;
+                System.out.println("[" + line.getLeftLineNum() + " -> " + line.getRightLineNum() + "] ~");
+                System.out.println("    - " + line.getLeftText());
+                System.out.println("    + " + line.getRightText());
+            } else if (DType.REMOVED.equals(line.getType())) {
+                removedCount++;
+                System.out.println("[" + line.getLeftLineNum() + "] - " + line.getLeftText());
+            } else if (DType.ADDED.equals(line.getType())) {
+                addedCount++;
+                System.out.println("[" + line.getRightLineNum() + "] + " + line.getRightText());
+            }
         }
+
+        System.out.println();
+        System.out.println("Итого: совпало = " + equalCount
+                + ", изменено = " + modifiedCount
+                + ", добавлено =  " + addedCount
+                + ", удалено = " + removedCount);
     }
 }
+
+

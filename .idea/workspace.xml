@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e36d1273-f80c-4fc5-bcba-8a15c53be7b4" name="Changes" comment="подготовка к реализации главного метода">
+    <list default="true" id="e36d1273-f80c-4fc5-bcba-8a15c53be7b4" name="Changes" comment="реализация главного метода">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/ru/vsu/cs/oop26/g131/frolov_i_a/OOP_T1/FileComp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ru/vsu/cs/oop26/g131/frolov_i_a/OOP_T1/FileComp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/ru/vsu/cs/oop26/g131/frolov_i_a/OOP_T1/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ru/vsu/cs/oop26/g131/frolov_i_a/OOP_T1/Main.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,6 +46,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.Main.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
@@ -52,6 +54,9 @@
     "git-widget-placeholder": "master",
     "kotlin-language-version-configured": "true",
     "onboarding.tips.debug.path": "D:/ВУЗ/JAVA/OOP_T1_comp/src/main/java/ru/vsu/cs/oop26/g131/frolov_i_a/OOP_T1/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
     "settings.editor.selected.configurable": "project.propVCSSupport.DirectoryMappings"
   }
 }]]></component>
@@ -87,7 +92,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796083989390</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="реализация главного метода">
+      <option name="closed" value="true" />
+      <created>1796085253481</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796085253481</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -97,6 +110,7 @@
     <MESSAGE value="Initial commit" />
     <MESSAGE value="Diff type class" />
     <MESSAGE value="подготовка к реализации главного метода" />
-    <option name="LAST_COMMIT_MESSAGE" value="подготовка к реализации главного метода" />
+    <MESSAGE value="реализация главного метода" />
+    <option name="LAST_COMMIT_MESSAGE" value="реализация главного метода" />
   </component>
 </project>

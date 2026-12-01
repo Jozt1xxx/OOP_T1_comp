@@ -33,7 +33,7 @@ public class FileComp {
 
             if(hasFirst && hasSecond){
                 String first = firstLines.get(i);
-                String second = firstLines.get(i);
+                String second = secondLines.get(i);
                 if(first.equals(second)){
                     result.add(new DType(lineNumber, lineNumber, DType.EQUAL, first, second));
                 } else result.add(new DType(lineNumber, lineNumber, DType.MODIFIED, first, second));
