@@ -1,7 +1,6 @@
 package ru.vsu.cs.oop26.g131.frolov_i_a.OOP_T1;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,11 +19,29 @@ public class FileComp {
     public List<DType> compareFiles(String firstFilePath, String secondFilePath){
         List<String> firstLines = readLines(firstFilePath);
         List<String> secondLines = readLines(secondFilePath);
-        return //
+        return compareLines(firstLines, secondLines);
 
     }
     public List<DType> compareLines(List<String> firstLines, List<String> secondLines){
         List<DType> result = new ArrayList<>();
-        int maxLines
+        int maxLines = Math.max(firstLines.size(), secondLines.size());
+
+        for (int i = 0; i < maxLines; i++) {
+            int lineNumber = i + 1;
+            boolean hasFirst = i < firstLines.size();
+            boolean hasSecond = i < secondLines.size();
+
+            if(hasFirst && hasSecond){
+                String first = firstLines.get(i);
+                String second = firstLines.get(i);
+                if(first.equals(second)){
+                    result.add(new DType(lineNumber, lineNumber, DType.EQUAL, first, second));
+                } else result.add(new DType(lineNumber, lineNumber, DType.MODIFIED, first, second));
+            } else if (hasFirst) {
+                result.add(new DType(lineNumber, -1, DType.REMOVED, firstLines.get(i), "" ));
+            }else result.add(new DType(-1, lineNumber, DType.ADDED, "", secondLines.get(i)));
+        }
+        return result;
+
     }
 }
